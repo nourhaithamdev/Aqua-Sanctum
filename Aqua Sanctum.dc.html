@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bone:#F4F1E9; --paper:#FBFAF5; --deep:#0E3A40; --deep2:#0A2C31;
+    --accent:#167C8A; --aqua:#9FCDC9; --mist:#D7E6E1;
+    --text:#1F2C2C; --soft:#6E8784; --line:rgba(20,52,52,.14); --lineLt:rgba(255,255,255,.14);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bone);color:var(--text);font-family:'Hanken Grotesk',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  ::selection{background:var(--accent);color:#fff;}
+  @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @media(max-width:980px){ [data-grid3]{grid-template-columns:1fr 1fr!important;} }
+  @media(max-width:860px){
+    [data-hero]{grid-template-columns:1fr!important;min-height:auto!important;}
+    [data-heroimg]{height:64vw!important;}
+    [data-grid2]{grid-template-columns:1fr!important;gap:3rem!important;}
+    [data-grid3]{grid-template-columns:1fr!important;}
+    [data-navlinks]{display:none!important;}
+    [data-row2]{grid-template-columns:1fr!important;}
+    [data-pad]{padding-left:1.5rem!important;padding-right:1.5rem!important;}
+  }
+</style>
+</helmet>
+
+<nav style="position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3.5rem;background:rgba(244,241,233,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);" data-pad>
+  <a href="#" style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:500;letter-spacing:.16em;color:var(--deep);text-decoration:none;text-transform:uppercase;">Aqua <span style="font-style:italic;font-weight:400;letter-spacing:.01em;text-transform:none;color:var(--accent);">Sanctum</span></a>
+  <ul style="display:flex;gap:2.6rem;list-style:none;" data-navlinks>
+    <li><a href="#treatments" style="font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:color .25s;" style-hover="color:var(--accent);">Treatments</a></li>
+    <li><a href="#ritual" style="font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:color .25s;" style-hover="color:var(--accent);">The Ritual</a></li>
+    <li><a href="#voices" style="font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:color .25s;" style-hover="color:var(--accent);">Voices</a></li>
+    <li><a href="#contact" style="font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:color .25s;" style-hover="color:var(--accent);">Contact</a></li>
+  </ul>
+  <a href="#book" style="padding:.75rem 1.7rem;background:var(--deep);color:var(--bone);font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .3s;" style-hover="background:var(--accent);">Reserve</a>
+</nav>
+
+<section style="min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;" data-hero>
+  <div style="display:flex;flex-direction:column;justify-content:center;padding:9rem 3.5rem 5rem;position:relative;z-index:2;" data-pad data-reveal>
+    <div style="display:flex;align-items:center;gap:.85rem;margin-bottom:2.1rem;">
+      <span style="width:34px;height:1px;background:var(--accent);display:inline-block;"></span>
+      <span style="font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);font-weight:500;">Aqua Therapy &amp; Wellness</span>
+    </div>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,5.4vw,5.9rem);font-weight:400;line-height:1.01;color:var(--deep);letter-spacing:-.01em;margin-bottom:1.9rem;">Surrender to the<br /><em style="font-style:italic;color:var(--accent);">healing</em> power<br />of water.</h1>
+    <p style="font-size:.95rem;line-height:1.9;color:var(--soft);max-width:400px;margin-bottom:2.6rem;font-weight:300;">An immersive aqua-wellness sanctuary where therapeutic waters, ancient rituals, and deliberate stillness converge to restore you — completely.</p>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <a href="#treatments" style="padding:1rem 2.2rem;background:var(--deep);color:var(--bone);text-decoration:none;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:background .3s;" style-hover="background:var(--accent);">Explore Treatments</a>
+      <a href="#book" style="padding:1rem 2.2rem;background:transparent;color:var(--deep);text-decoration:none;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line);transition:border-color .3s,color .3s;" style-hover="border-color:var(--accent);color:var(--accent);">Book a Session</a>
+    </div>
+    <div style="display:flex;gap:3rem;margin-top:3.8rem;padding-top:2.2rem;border-top:1px solid var(--line);">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:400;color:var(--deep);line-height:1;">18<span style="color:var(--accent);">+</span></div>
+        <div style="font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:.5rem;">Water therapies</div>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:400;color:var(--deep);line-height:1;">97<span style="color:var(--accent);">%</span></div>
+        <div style="font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:.5rem;">Guest renewal</div>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:400;color:var(--deep);line-height:1;">12–40<span style="color:var(--accent);">°</span></div>
+        <div style="font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:.5rem;">Thermal range</div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;overflow:hidden;background:var(--deep);" data-heroimg>
+    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1100&q=85&auto=format" alt="Hot stone massage treatment" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+    <div style="position:absolute;inset:0;background:var(--deep);mix-blend-mode:multiply;opacity:.34;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,44,49,.55) 100%);"></div>
+    <div style="position:absolute;top:2.4rem;right:2.4rem;writing-mode:vertical-rl;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(244,241,233,.7);">Santa Monica · Est. 2019</div>
+    <sc-if value="{{ showFloatingCard }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;bottom:2.6rem;left:2.6rem;background:rgba(244,241,233,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:1.3rem 1.6rem;display:flex;align-items:center;gap:1.2rem;border:1px solid rgba(255,255,255,.5);animation:floatY 7s ease-in-out infinite;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--accent);line-height:1;">01</div>
+        <div style="width:1px;height:34px;background:var(--line);"></div>
+        <div>
+          <strong style="display:block;font-size:.86rem;font-weight:500;color:var(--deep);letter-spacing:.01em;">Hydrotherapy Circuit</strong>
+          <span style="font-size:.7rem;color:var(--soft);letter-spacing:.04em;">Open daily · 9:00–20:00</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<section style="padding:7.5rem 3.5rem;text-align:center;border-top:1px solid var(--line);" data-pad data-reveal>
+  <div style="font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:2rem;">Our Philosophy</div>
+  <p style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.32;color:var(--deep);max-width:900px;margin:0 auto;text-wrap:balance;">Water does not rush, yet it shapes the stone. Here, we let it shape <em style="font-style:italic;color:var(--accent);">you</em> — slowly, completely, on its own quiet terms.</p>
+</section>
+
+<section id="treatments" style="padding:6.5rem 3.5rem 8rem;background:var(--paper);border-top:1px solid var(--line);" data-pad>
+  <div style="max-width:560px;margin-bottom:4rem;" data-reveal>
+    <div style="font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:1.2rem;">Our Offerings</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.1rem,4vw,3.1rem);font-weight:400;color:var(--deep);line-height:1.12;letter-spacing:-.01em;margin-bottom:1.2rem;">Treatments designed to <em style="font-style:italic;color:var(--accent);">dissolve</em> the world away.</h2>
+    <p style="font-size:.9rem;color:var(--soft);line-height:1.85;">Each session is crafted around water's transformative properties — thermal, pressure, mineral, and motion — adapted to your body's needs on the day.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;" data-grid3>
+    <article data-reveal style="background:var(--bone);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .4s ease;" style-hover="box-shadow:0 24px 60px rgba(14,58,64,.1);">
+      <div style="height:250px;overflow:hidden;position:relative;">
+        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700&q=80&auto=format" alt="Hydrotherapy" style="width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1);" style-hover="transform:scale(1.06);" />
+        <span style="position:absolute;top:1.1rem;left:1.2rem;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#fff;mix-blend-mode:difference;">01</span>
+      </div>
+      <div style="padding:2.1rem 1.9rem;display:flex;flex-direction:column;flex:1;">
+        <div style="font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem;">Water Therapy</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:500;color:var(--deep);line-height:1.08;margin-bottom:.8rem;">Thermal Hydrotherapy</h3>
+        <p style="font-size:.84rem;line-height:1.8;color:var(--soft);margin-bottom:1.8rem;flex:1;">A guided circuit of alternating hot and cold immersion pools, designed to stimulate circulation and release deep-held tension.</p>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;padding-top:1.3rem;border-top:1px solid var(--line);">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--deep);line-height:1;">$95</div>
+            <div style="font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:.45rem;">90 min circuit</div>
+          </div>
+          <a href="#book" style="font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:.3rem;transition:color .25s;" style-hover="color:var(--accent);">Book →</a>
+        </div>
+      </div>
+    </article>
+    <article data-reveal style="background:var(--deep);color:var(--bone);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .4s ease;transition-delay:.08s;" style-hover="box-shadow:0 24px 60px rgba(14,58,64,.28);">
+      <div style="height:250px;overflow:hidden;position:relative;">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=700&q=80&auto=format" alt="Float therapy" style="width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1);" style-hover="transform:scale(1.06);" />
+        <span style="position:absolute;top:1.1rem;left:1.2rem;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#fff;mix-blend-mode:difference;">02</span>
+        <span style="position:absolute;top:1.1rem;right:1.2rem;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--deep);background:var(--aqua);padding:.35rem .7rem;">Signature</span>
+      </div>
+      <div style="padding:2.1rem 1.9rem;display:flex;flex-direction:column;flex:1;">
+        <div style="font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--aqua);margin-bottom:.9rem;">Suspension</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:500;color:var(--bone);line-height:1.08;margin-bottom:.8rem;">Float Meditation</h3>
+        <p style="font-size:.84rem;line-height:1.8;color:rgba(244,241,233,.72);margin-bottom:1.8rem;flex:1;">Effortless suspension in a mineral-saturated pool at body temperature. Silence. Weightlessness. The deepest rest you've ever known.</p>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;padding-top:1.3rem;border-top:1px solid var(--lineLt);">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--bone);line-height:1;">$130</div>
+            <div style="font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,233,.6);margin-top:.45rem;">60 min float</div>
+          </div>
+          <a href="#book" style="font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);text-decoration:none;border-bottom:1px solid var(--aqua);padding-bottom:.3rem;transition:color .25s;" style-hover="color:var(--aqua);">Book →</a>
+        </div>
+      </div>
+    </article>
+    <article data-reveal style="background:var(--bone);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .4s ease;transition-delay:.16s;" style-hover="box-shadow:0 24px 60px rgba(14,58,64,.1);">
+      <div style="height:250px;overflow:hidden;position:relative;">
+        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=700&q=80&auto=format" alt="Watsu massage" style="width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1);" style-hover="transform:scale(1.06);" />
+        <span style="position:absolute;top:1.1rem;left:1.2rem;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#fff;mix-blend-mode:difference;">03</span>
+      </div>
+      <div style="padding:2.1rem 1.9rem;display:flex;flex-direction:column;flex:1;">
+        <div style="font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem;">Bodywork</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:500;color:var(--deep);line-height:1.08;margin-bottom:.8rem;">Aquatic Massage</h3>
+        <p style="font-size:.84rem;line-height:1.8;color:var(--soft);margin-bottom:1.8rem;flex:1;">A therapist supports you in warm water, moving your body through gentle stretches and massage. Shiatsu, in the medium of water.</p>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;padding-top:1.3rem;border-top:1px solid var(--line);">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--deep);line-height:1;">$175</div>
+            <div style="font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:.45rem;">75 min session</div>
+          </div>
+          <a href="#book" style="font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:.3rem;transition:color .25s;" style-hover="color:var(--accent);">Book →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="ritual" style="background:var(--deep);color:var(--bone);padding:8rem 3.5rem;position:relative;overflow:hidden;" data-pad>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center;" data-grid2>
+    <div style="position:relative;" data-reveal>
+      <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=900&q=85&auto=format" alt="Spa treatment" style="width:100%;aspect-ratio:4/5;object-fit:cover;" />
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=80&auto=format" alt="Water detail" style="position:absolute;bottom:-2rem;right:-2rem;width:46%;aspect-ratio:1;object-fit:cover;border:7px solid var(--deep);" />
+    </div>
+    <div data-reveal>
+      <div style="font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--aqua);font-weight:500;margin-bottom:1.2rem;">The Aqua Sanctum Ritual</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.1rem,4vw,3.1rem);font-weight:400;color:var(--bone);line-height:1.12;letter-spacing:-.01em;margin-bottom:1.1rem;">Every visit follows a <em style="font-style:italic;color:var(--aqua);">timeless</em> sequence.</h2>
+      <p style="font-size:.9rem;color:rgba(244,241,233,.65);line-height:1.85;margin-bottom:2.8rem;max-width:440px;">We believe restoration is a process, not a moment. Our signature journey moves through four states of water.</p>
+      <div style="display:flex;flex-direction:column;">
+        <div style="display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:1.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--lineLt);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--aqua);line-height:1;flex-shrink:0;width:34px;height:34px;border:1px solid var(--lineLt);border-radius:50%;display:flex;align-items:center;justify-content:center;">1</div>
+          <div><h4 style="font-size:.95rem;font-weight:500;color:var(--bone);margin-bottom:.4rem;letter-spacing:.01em;">Arrival &amp; Release</h4><p style="font-size:.83rem;color:rgba(244,241,233,.6);line-height:1.7;">A warm mineral foot bath, herbal tea, and a guided breathing exercise to transition from the outside world.</p></div>
+        </div>
+        <div style="display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:1.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--lineLt);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--aqua);line-height:1;flex-shrink:0;width:34px;height:34px;border:1px solid var(--lineLt);border-radius:50%;display:flex;align-items:center;justify-content:center;">2</div>
+          <div><h4 style="font-size:.95rem;font-weight:500;color:var(--bone);margin-bottom:.4rem;letter-spacing:.01em;">Thermal Journey</h4><p style="font-size:.83rem;color:rgba(244,241,233,.6);line-height:1.7;">Move through our hot, tepid, and cold pools in sequence. The contrast resets the nervous system.</p></div>
+        </div>
+        <div style="display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:1.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--lineLt);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--aqua);line-height:1;flex-shrink:0;width:34px;height:34px;border:1px solid var(--lineLt);border-radius:50%;display:flex;align-items:center;justify-content:center;">3</div>
+          <div><h4 style="font-size:.95rem;font-weight:500;color:var(--bone);margin-bottom:.4rem;letter-spacing:.01em;">Treatment</h4><p style="font-size:.83rem;color:rgba(244,241,233,.6);line-height:1.7;">Your chosen therapy — float, aquatic massage, or hydrotherapy — tailored by your therapist on the day.</p></div>
+        </div>
+        <div style="display:flex;gap:1.5rem;align-items:flex-start;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--aqua);line-height:1;flex-shrink:0;width:34px;height:34px;border:1px solid var(--lineLt);border-radius:50%;display:flex;align-items:center;justify-content:center;">4</div>
+          <div><h4 style="font-size:.95rem;font-weight:500;color:var(--bone);margin-bottom:.4rem;letter-spacing:.01em;">Rest &amp; Integration</h4><p style="font-size:.83rem;color:rgba(244,241,233,.6);line-height:1.7;">A private rest room, warm blankets, and silence. The ritual isn't complete until you've rested for 20 minutes.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voices" style="padding:8.5rem 3.5rem;text-align:center;" data-pad data-reveal>
+  <div style="font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:2rem;">Guest Voices</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:3.4rem;color:var(--accent);line-height:.6;margin-bottom:.6rem;">“</div>
+  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.7rem,3.3vw,2.8rem);line-height:1.34;color:var(--deep);max-width:880px;margin:0 auto 2rem;text-wrap:balance;">Aqua Sanctum stands apart because of the ritual. It isn't a treatment — it's a full reset. I leave feeling like I've slept for a week, and I come back every month.</p>
+  <div style="font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);">James T. · London</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;max-width:980px;margin:5rem auto 0;text-align:left;" data-grid3>
+    <div style="padding:1.9rem;background:var(--paper);border:1px solid var(--line);">
+      <div style="color:var(--accent);font-size:.8rem;letter-spacing:.14em;margin-bottom:1rem;">★★★★★</div>
+      <p style="font-size:.85rem;line-height:1.75;color:var(--text);font-style:italic;margin-bottom:1.2rem;">"The float session was unlike anything I've experienced. Immaculate facility, thoughtful staff, perfect water."</p>
+      <div style="font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);">Nadia R. · New York</div>
+    </div>
+    <div style="padding:1.9rem;background:var(--paper);border:1px solid var(--line);">
+      <div style="color:var(--accent);font-size:.8rem;letter-spacing:.14em;margin-bottom:1rem;">★★★★★</div>
+      <p style="font-size:.85rem;line-height:1.75;color:var(--text);font-style:italic;margin-bottom:1.2rem;">"The aquatic massage was transcendent. For the first time in years my shoulders actually let go."</p>
+      <div style="font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);">Lena M. · Dubai</div>
+    </div>
+    <div style="padding:1.9rem;background:var(--paper);border:1px solid var(--line);">
+      <div style="color:var(--accent);font-size:.8rem;letter-spacing:.14em;margin-bottom:1rem;">★★★★★</div>
+      <p style="font-size:.85rem;line-height:1.75;color:var(--text);font-style:italic;margin-bottom:1.2rem;">"I've visited spas across Europe and Japan. The thermal journey here is in a class of its own."</p>
+      <div style="font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);">Marco V. · Milan</div>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="background:var(--deep2);color:var(--bone);padding:8rem 3.5rem;position:relative;overflow:hidden;" data-pad>
+  <div style="position:absolute;bottom:-160px;left:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(159,205,201,.1) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center;position:relative;z-index:1;" data-grid2>
+    <div data-reveal>
+      <div style="font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--aqua);font-weight:500;margin-bottom:1.2rem;">Reservations</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.1rem,4vw,3.1rem);font-weight:400;color:var(--bone);line-height:1.12;letter-spacing:-.01em;margin-bottom:1.2rem;">Begin your <em style="font-style:italic;color:var(--aqua);">aqua journey</em> today.</h2>
+      <p style="font-size:.9rem;color:rgba(244,241,233,.6);line-height:1.85;margin-bottom:2.6rem;max-width:420px;">Reserve your session online or call our concierge team. We recommend booking at least 48 hours in advance for weekend visits.</p>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-top:1px solid var(--lineLt);"><span style="font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);">Hours</span><span style="font-size:.86rem;color:rgba(244,241,233,.82);">Daily · 9:00 AM – 9:00 PM</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-top:1px solid var(--lineLt);"><span style="font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);">Phone</span><span style="font-size:.86rem;color:rgba(244,241,233,.82);">+1 (310) 555-0291</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-top:1px solid var(--lineLt);"><span style="font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);">Email</span><span style="font-size:.86rem;color:rgba(244,241,233,.82);"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a8dbc9c6cbdcddc9dad1e8c9d9ddc9dbc9c6cbdcddc586cbc7c5">[email&#160;protected]</a></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-top:1px solid var(--lineLt);border-bottom:1px solid var(--lineLt);"><span style="font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);">Studio</span><span style="font-size:.86rem;color:rgba(244,241,233,.82);">221 Pacific Blvd, Santa Monica</span></div>
+      </div>
+    </div>
+    <div data-reveal style="background:rgba(244,241,233,.06);border:1px solid var(--lineLt);padding:2.6rem;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.1rem;" data-row2>
+        <div><label style="display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.6);margin-bottom:.5rem;">First Name</label><input type="text" placeholder="Your name" style="width:100%;padding:.85rem 1rem;background:rgba(244,241,233,.08);border:1px solid var(--lineLt);color:var(--bone);font-family:'Hanken Grotesk',sans-serif;font-size:.85rem;font-weight:300;outline:none;transition:border-color .25s;" style-focus="border-color:var(--aqua);" /></div>
+        <div><label style="display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.6);margin-bottom:.5rem;">Last Name</label><input type="text" placeholder="Family name" style="width:100%;padding:.85rem 1rem;background:rgba(244,241,233,.08);border:1px solid var(--lineLt);color:var(--bone);font-family:'Hanken Grotesk',sans-serif;font-size:.85rem;font-weight:300;outline:none;transition:border-color .25s;" style-focus="border-color:var(--aqua);" /></div>
+      </div>
+      <div style="margin-bottom:1.1rem;"><label style="display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.6);margin-bottom:.5rem;">Email</label><input type="email" placeholder="you@example.com" style="width:100%;padding:.85rem 1rem;background:rgba(244,241,233,.08);border:1px solid var(--lineLt);color:var(--bone);font-family:'Hanken Grotesk',sans-serif;font-size:.85rem;font-weight:300;outline:none;transition:border-color .25s;" style-focus="border-color:var(--aqua);" /></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.1rem;" data-row2>
+        <div><label style="display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.6);margin-bottom:.5rem;">Date</label><input type="date" style="width:100%;padding:.85rem 1rem;background:rgba(244,241,233,.08);border:1px solid var(--lineLt);color:var(--bone);font-family:'Hanken Grotesk',sans-serif;font-size:.85rem;font-weight:300;outline:none;transition:border-color .25s;color-scheme:dark;" style-focus="border-color:var(--aqua);" /></div>
+        <div><label style="display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.6);margin-bottom:.5rem;">Time</label><select style="width:100%;padding:.85rem 1rem;background:rgba(244,241,233,.08);border:1px solid var(--lineLt);color:var(--bone);font-family:'Hanken Grotesk',sans-serif;font-size:.85rem;font-weight:300;outline:none;transition:border-color .25s;-webkit-appearance:none;" style-focus="border-color:var(--aqua);"><option style="background:var(--deep);">9:00 AM</option><option style="background:var(--deep);">11:00 AM</option><option style="background:var(--deep);">1:00 PM</option><option style="background:var(--deep);">3:00 PM</option><option style="background:var(--deep);">5:00 PM</option><option style="background:var(--deep);">7:00 PM</option></select></div>
+      </div>
+      <div style="margin-bottom:1.1rem;"><label style="display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.6);margin-bottom:.5rem;">Treatment</label><select style="width:100%;padding:.85rem 1rem;background:rgba(244,241,233,.08);border:1px solid var(--lineLt);color:var(--bone);font-family:'Hanken Grotesk',sans-serif;font-size:.85rem;font-weight:300;outline:none;transition:border-color .25s;-webkit-appearance:none;" style-focus="border-color:var(--aqua);"><option style="background:var(--deep);">Thermal Hydrotherapy — $95</option><option style="background:var(--deep);">Float Meditation — $130</option><option style="background:var(--deep);">Aquatic Massage — $175</option><option style="background:var(--deep);">Full Day Ritual — $290</option></select></div>
+      <button style="width:100%;padding:1.05rem;margin-top:.5rem;background:var(--aqua);border:none;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--deep2);transition:background .3s;" style-hover="background:var(--bone);">Reserve My Session</button>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" style="background:var(--deep2);padding:3rem 3.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.4rem;border-top:1px solid var(--lineLt);" data-pad>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);">Aqua <span style="font-style:italic;font-weight:400;letter-spacing:.01em;text-transform:none;color:var(--aqua);">Sanctum</span></div>
+  <div style="font-size:.66rem;color:rgba(244,241,233,.4);letter-spacing:.1em;">© 2026 Aqua Sanctum Wellness · Santa Monica, CA</div>
+  <div style="display:flex;gap:2rem;">
+    <a href="#" style="font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.5);text-decoration:none;transition:color .25s;" style-hover="color:var(--aqua);">Instagram</a>
+    <a href="#" style="font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.5);text-decoration:none;transition:color .25s;" style-hover="color:var(--aqua);">Gift Cards</a>
+    <a href="#" style="font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,233,.5);text-decoration:none;transition:color .25s;" style-hover="color:var(--aqua);">Privacy</a>
+  </div>
+</footer>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#167C8A&quot;, &quot;options&quot;: [&quot;#167C8A&quot;, &quot;#0E3A40&quot;, &quot;#2A7FAB&quot;, &quot;#3E7C6A&quot;], &quot;tsType&quot;: &quot;string&quot; },
+  &quot;enableMotion&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; },
+  &quot;showFloatingCard&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }
+}">
+class Component extends DCLogic {
+  componentDidMount() { this.applyAll(); }
+  componentDidUpdate() { this.applyAccent(); }
+
+  applyAccent() {
+    const a = this.props.accent;
+    if (a) document.documentElement.style.setProperty('--accent', a);
+  }
+
+  applyAll() {
+    this.applyAccent();
+    const motion = this.props.enableMotion ?? true;
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    els.forEach((e) => {
+      e.style.transition = 'opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1)';
+    });
+    if (!motion) {
+      els.forEach((e) => { e.style.opacity = '1'; e.style.transform = 'none'; });
+      return;
+    }
+    els.forEach((e) => { e.style.opacity = '0'; e.style.transform = 'translateY(18px)'; });
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.style.opacity = '1';
+          en.target.style.transform = 'none';
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach((e) => io.observe(e));
+  }
+
+  renderVals() {
+    return { showFloatingCard: this.props.showFloatingCard ?? true };
+  }
+}
+</script>
+</body>
+</html>
